@@ -1,11 +1,14 @@
 package main
 
 import (
+	"database/sql"
 	"log"
 	"os"
 
+	_ "github.com/lib/pq"
 	"github.com/spiron09/gator/internal/commands"
 	"github.com/spiron09/gator/internal/config"
+	"github.com/spiron09/gator/internal/database"
 	"github.com/spiron09/gator/internal/handlers"
 	"github.com/spiron09/gator/internal/state"
 )
@@ -15,8 +18,16 @@ func main () {
 		log.Fatal(err)
 	}
 
+	db, err := sql.Open("postgres",cfg.DbUrl)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	dbQueries := database.New(db)
 	appState := state.State{
-		St: cfg,
+		Cfg: cfg,
+		Db: dbQueries,
 	}
 
 	cmds := commands.Commands{
@@ -26,6 +37,9 @@ func main () {
 	//register the login command
 	cmds.Register("login",handlers.Login)
 
+	//register the register command
+	cmds.Register("register",handlers.Register)
+	
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 

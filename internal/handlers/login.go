@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"fmt"
 	"log"
 
@@ -11,15 +12,25 @@ import (
 
 func Login(s *state.State, cmd commands.Command) error {
 
-	if len(cmd.Args) == 0 {
+	if len(cmd.Args) != 1 {
 		log.Fatal("The login command expects a username")
 	}
 
 	userName := cmd.Args[0]
 
-	config.SetUser(userName,s.St)
+	dbUserObj, err := s.Db.GetUser(context.Background(),userName)
 
-	fmt.Printf("User set to %s\n",userName)
+	if err != nil {
+		log.Fatal("User does not exit in the database")
+	}
+
+	err = config.SetUser(userName,s.Cfg)
+
+	if err != nil {
+		return fmt.Errorf("couldn't set current user: %w", err)
+	}
+
+	fmt.Printf("User set to %s\n",dbUserObj.Name)
 
 	return nil
 }

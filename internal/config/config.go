@@ -62,9 +62,9 @@ func Read() (*Config,error){
 	return &jsonData,nil
 }
 
-func SetUser(userName string, cfg *Config) {
+func SetUser(userName string, cfg *Config) error {
 	//set the user
 	cfg.CurrentUserName = userName
 	//write the struct back to json file
-	writeFile(cfg)
+	return writeFile(cfg)
 }
