@@ -39,6 +39,9 @@ func main () {
 
 	//register the register command
 	cmds.Register("register",handlers.Register)
+
+	//register the reset command
+	cmds.Register("reset",handlers.Reset)
 	
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
