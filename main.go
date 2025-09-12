@@ -46,6 +46,7 @@ func main () {
 	//register the users command
 	cmds.Register("users",handlers.Users)
 
+	cmds.Register("agg",handlers.Agg)
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 

@@ -13,7 +13,7 @@ func Users(s *state.State, cmd commands.Command) error {
 	usersObj , err := s.Db.GetUsers(context.Background())
 
 	if err != nil {
-		return fmt.Errorf("Failed to get user data %v",err)
+		return fmt.Errorf("failed to get user data %v",err)
 	}
 
 	for _ , user := range usersObj {

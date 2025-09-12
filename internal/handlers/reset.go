@@ -13,7 +13,7 @@ func Reset(s *state.State, cmd commands.Command) error {
 	err := s.Db.ResetDB(context.Background())
 
 	if err != nil {
-		return fmt.Errorf("Error reseting database: %v\n", err)
+		return fmt.Errorf("error reseting database: %v", err)
 	}
 
 	fmt.Printf("Database has been reset sucesfully!\n")

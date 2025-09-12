@@ -38,7 +38,7 @@ func Register(s *state.State, cmd commands.Command) error {
 	})
 
 	if err != nil {
-		return fmt.Errorf("Could not create user: %w",err)	
+		return fmt.Errorf("could not create user: %w",err)	
 	}
 
 	err = config.SetUser(name,s.Cfg)
