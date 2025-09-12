@@ -42,7 +42,10 @@ func main () {
 
 	//register the reset command
 	cmds.Register("reset",handlers.Reset)
-	
+
+	//register the users command
+	cmds.Register("users",handlers.Users)
+
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 

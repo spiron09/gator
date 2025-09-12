@@ -12,5 +12,8 @@ RETURNING *;
 SELECT * FROM users
 WHERE name = $1 LIMIT 1;
 
--- name: DeleteUsers :exec
+-- name: ResetDB :exec
 DELETE FROM users;
+
+-- name: GetUsers :many
+SELECT * from users;

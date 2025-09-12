@@ -10,7 +10,7 @@ import (
 
 func Reset(s *state.State, cmd commands.Command) error {
 
-	err := s.Db.DeleteUsers(context.Background())
+	err := s.Db.ResetDB(context.Background())
 
 	if err != nil {
 		return fmt.Errorf("Error reseting database: %v\n", err)
