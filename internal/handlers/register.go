@@ -28,7 +28,7 @@ func Register(s *state.State, cmd commands.Command) error {
 		log.Fatal("User with name ",name," already exits\n")
 	}
 
-	currentTime := time.Now()
+	currentTime := time.Now().UTC()
 
 	newDbUserObj, err := s.Db.CreateUser(context.Background(), database.CreateUserParams{
 		ID:        uuid.New(),

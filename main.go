@@ -34,19 +34,12 @@ func main () {
 		CmdNames: make(map[string]func(*state.State, commands.Command) error),
 	}
 	
-	//register the login command
 	cmds.Register("login",handlers.Login)
-
-	//register the register command
 	cmds.Register("register",handlers.Register)
-
-	//register the reset command
 	cmds.Register("reset",handlers.Reset)
-
-	//register the users command
 	cmds.Register("users",handlers.Users)
-
 	cmds.Register("agg",handlers.Agg)
+	cmds.Register("addfeed", handlers.AddFeed)
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 
