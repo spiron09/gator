@@ -50,8 +50,12 @@ func main () {
 	cmdName := args[0]
 	argsSlice := args[1:]
 	
-	cmds.Run(&appState,commands.Command{
+	err = cmds.Run(&appState,commands.Command{
 		Name: cmdName,
 		Args: argsSlice,
 	})
+	
+	if err != nil {
+		log.Fatal(err)
+	}
 }

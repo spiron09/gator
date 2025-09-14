@@ -3,7 +3,6 @@ package handlers
 import (
 	"context"
 	"fmt"
-	"log"
 	"time"
 
 	"github.com/google/uuid"
@@ -14,7 +13,7 @@ import (
 
 func AddFeed(s* state.State, cmd commands.Command) error {
 	if len(cmd.Args) != 2 {
-		log.Fatal("\nusage:\naddFeed <name of feed> <feed url>\n")
+		return fmt.Errorf("\nusage:\naddFeed <name of feed> <feed url>\n")
 	}
 	
 	feedName := cmd.Args[0]

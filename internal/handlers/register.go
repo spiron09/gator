@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"log"
 	"time"
 
 	"github.com/google/uuid"
@@ -17,7 +16,7 @@ import (
 func Register(s *state.State, cmd commands.Command) error {
 	
 	if(len(cmd.Args) != 1){
-		log.Fatal("The register command expects a username\n")
+		return fmt.Errorf("The register command expects a username\n")
 	}
 
 	name := cmd.Args[0]
@@ -25,7 +24,7 @@ func Register(s *state.State, cmd commands.Command) error {
 	_ , err := s.Db.GetUser(context.Background(),name)
 	
 	if err != sql.ErrNoRows {
-		log.Fatal("User with name ",name," already exits\n")
+		return fmt.Errorf("User with name ",name," already exits\n")
 	}
 
 	currentTime := time.Now().UTC()

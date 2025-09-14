@@ -3,7 +3,6 @@ package handlers
 import (
 	"context"
 	"fmt"
-	"log"
 
 	"github.com/spiron09/gator/internal/commands"
 	"github.com/spiron09/gator/internal/config"
@@ -13,7 +12,7 @@ import (
 func Login(s *state.State, cmd commands.Command) error {
 
 	if len(cmd.Args) != 1 {
-		log.Fatal("The login command expects a username")
+		return fmt.Errorf("The login command expects a username")
 	}
 
 	userName := cmd.Args[0]
@@ -21,7 +20,7 @@ func Login(s *state.State, cmd commands.Command) error {
 	dbUserObj, err := s.Db.GetUser(context.Background(),userName)
 
 	if err != nil {
-		log.Fatal("User does not exit in the database")
+		fmt.Errorf("User does not exit in the database")
 	}
 
 	err = config.SetUser(userName,s.Cfg)
