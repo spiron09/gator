@@ -40,6 +40,7 @@ func main () {
 	cmds.Register("users",handlers.Users)
 	cmds.Register("agg",handlers.Agg)
 	cmds.Register("addfeed", handlers.AddFeed)
+	cmds.Register("feeds", handlers.Feeds)
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 

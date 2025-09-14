@@ -20,7 +20,7 @@ func Login(s *state.State, cmd commands.Command) error {
 	dbUserObj, err := s.Db.GetUser(context.Background(),userName)
 
 	if err != nil {
-		fmt.Errorf("User does not exit in the database")
+		return fmt.Errorf("User does not exit in the database")
 	}
 
 	err = config.SetUser(userName,s.Cfg)

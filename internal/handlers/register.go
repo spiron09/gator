@@ -24,7 +24,7 @@ func Register(s *state.State, cmd commands.Command) error {
 	_ , err := s.Db.GetUser(context.Background(),name)
 	
 	if err != sql.ErrNoRows {
-		return fmt.Errorf("User with name ",name," already exits\n")
+		return fmt.Errorf("User with name %v already exits\n",name)
 	}
 
 	currentTime := time.Now().UTC()

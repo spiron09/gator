@@ -9,3 +9,15 @@ VALUES (
     $6
 )
 RETURNING *;
+
+-- name: GetFeeds :many
+SELECT
+feeds.id as feeds_id,
+feeds.name as feeds_name,
+feeds.url as feeds_url,
+feeds.created_at as feeds_created_at,
+feeds.updated_at as feeds_updated_at,
+users.name as user_name,
+users.id as user_id
+FROM feeds,users
+WHERE feeds.user_id = users.id;
