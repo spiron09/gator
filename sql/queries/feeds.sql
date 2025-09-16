@@ -21,3 +21,7 @@ users.name as user_name,
 users.id as user_id
 FROM feeds,users
 WHERE feeds.user_id = users.id;
+
+-- name: GetFeedForUrl :one
+SELECT * FROM feeds
+WHERE $1 = url;

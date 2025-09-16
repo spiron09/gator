@@ -34,7 +34,21 @@ func AddFeed(s* state.State, cmd commands.Command) error {
 		UserID: currentUser.ID,
 	})
 	
-	fmt.Printf("Feed Name %s (ID: %v) with url %s created for user %v\n",createdFeed.Name,createdFeed.ID,createdFeed.Url,createdFeed.UserID)
+	createdFeedFollow , err := s.Db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
+		ID: uuid.New(),
+		CreatedAt: currentTime,
+		UpdatedAt: currentTime,
+		UserID: currentUser.ID,
+		FeedID: createdFeed.ID,
+	})
+	
+	if err != nil {
+		return fmt.Errorf("error occured while creating record %v", err)
+	}
+	
+	fmt.Println(createdFeedFollow)
+	
+	fmt.Printf("Feed Name %s (ID: %v)\nURL %s\nUser %v\n",createdFeed.Name,createdFeed.ID,createdFeed.Url,createdFeed.UserID)
 	
 	return nil
 }
