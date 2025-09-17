@@ -44,6 +44,7 @@ func main () {
 	cmds.Register("feeds", handlers.Feeds)
 	cmds.Register("follow", middleware.MiddlewareLoggedIn(handlers.Follow))
 	cmds.Register("following", middleware.MiddlewareLoggedIn(handlers.Following))
+	cmds.Register("unfollow", middleware.MiddlewareLoggedIn(handlers.Unfollow))
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 

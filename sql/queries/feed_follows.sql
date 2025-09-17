@@ -34,3 +34,7 @@ INNER JOIN feeds
 ON current_user_data.feed_id = feeds.id
 INNER JOIN users
 ON current_user_data.user_id = users.id;
+
+-- name: DeleteFeedFollowForUser :exec
+DELETE FROM feed_follows
+WHERE user_id=$1 AND feed_id=$2;
