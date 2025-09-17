@@ -11,8 +11,7 @@ import (
 	"github.com/spiron09/gator/internal/state"
 )
 
-func Follow(s* state.State, cmd commands.Command) error {
-	currentUser , err := s.Db.GetUser(context.Background(), s.Cfg.CurrentUserName)
+func Follow(s* state.State, cmd commands.Command,user database.User) error {
 	
 	if len(cmd.Args) != 1 {
 		return fmt.Errorf("Usage: follow <url>\n")
@@ -31,7 +30,7 @@ func Follow(s* state.State, cmd commands.Command) error {
 		ID: uuid.New(),
 		CreatedAt: currentTime,
 		UpdatedAt: currentTime,
-		UserID: currentUser.ID,
+		UserID: user.ID,
 		FeedID: feedObj.ID,
 	})
 	

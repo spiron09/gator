@@ -11,18 +11,13 @@ import (
 	"github.com/spiron09/gator/internal/state"
 )
 
-func AddFeed(s* state.State, cmd commands.Command) error {
+func AddFeed(s* state.State, cmd commands.Command, user database.User) error {
 	if len(cmd.Args) != 2 {
 		return fmt.Errorf("\nusage:\naddFeed <name of feed> <feed url>\n")
 	}
 	
 	feedName := cmd.Args[0]
 	feedUrl := cmd.Args[1]
-	
-	currentUser,err := s.Db.GetUser(context.Background(), s.Cfg.CurrentUserName);
-	if err != nil {
-		return fmt.Errorf("error where fetching user. Error: %v", err)
-	}
 	
 	currentTime := time.Now().UTC()
 	createdFeed , err := s.Db.CreateFeed(context.Background(), database.CreateFeedParams{
@@ -31,14 +26,14 @@ func AddFeed(s* state.State, cmd commands.Command) error {
 		UpdatedAt: currentTime,
 		Name: feedName,
 		Url: feedUrl,
-		UserID: currentUser.ID,
+		UserID: user.ID,
 	})
 	
 	createdFeedFollow , err := s.Db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
 		ID: uuid.New(),
 		CreatedAt: currentTime,
 		UpdatedAt: currentTime,
-		UserID: currentUser.ID,
+		UserID: user.ID,
 		FeedID: createdFeed.ID,
 	})
 	
