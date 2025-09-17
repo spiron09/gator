@@ -68,6 +68,7 @@ func FetchFeed(ctx context.Context, feedUrl string) (*RSSFeed,error) {
 	for i , rssItem := range rssfeed.Channel.Item {
 		rssItem.Title = html.UnescapeString(rssItem.Title)
 		rssItem.Description = html.UnescapeString(rssItem.Description)
+		fmt.Printf("feed desc when feed is fetched: %v\n\n", rssItem.Description)
 		rssfeed.Channel.Item[i] = rssItem
 	}
 

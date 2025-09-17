@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 	"os"
 
@@ -10,8 +11,8 @@ import (
 	"github.com/spiron09/gator/internal/config"
 	"github.com/spiron09/gator/internal/database"
 	"github.com/spiron09/gator/internal/handlers"
-	"github.com/spiron09/gator/internal/state"
 	"github.com/spiron09/gator/internal/middleware"
+	"github.com/spiron09/gator/internal/state"
 )
 func main () {
 	cfg,err := config.Read()
@@ -45,6 +46,7 @@ func main () {
 	cmds.Register("follow", middleware.MiddlewareLoggedIn(handlers.Follow))
 	cmds.Register("following", middleware.MiddlewareLoggedIn(handlers.Following))
 	cmds.Register("unfollow", middleware.MiddlewareLoggedIn(handlers.Unfollow))
+	cmds.Register("browse", middleware.MiddlewareLoggedIn(handlers.Browse))
 	//user os.args to get the command-line args passed by the user
 	args := os.Args[1:]
 
@@ -61,6 +63,6 @@ func main () {
 	})
 	
 	if err != nil {
-		log.Fatal(err)
+		fmt.Printf("%v\n",err)
 	}
 }

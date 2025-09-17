@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/spiron09/gator/internal/commands"
 	"github.com/spiron09/gator/internal/database"
 	"github.com/spiron09/gator/internal/rss"
@@ -34,9 +35,29 @@ func scrapeFeeds(s* state.State) error {
 	if err != nil {
 		return fmt.Errorf("error while fetching feed: %v", err)
 	}
-	
 	for _ , item := range rssFeed.Channel.Item {
-		fmt.Println(item.Title)
+		publish_date, err := time.Parse(time.RFC1123Z, item.PubDate)
+		
+		if err != nil {
+			fmt.Printf("error while parsing post date: %v", err)
+			return nil
+		}
+		post , err := s.Db.CreatePost(context.Background(), database.CreatePostParams{
+			ID: uuid.New(),
+			CreatedAt: time.Now().UTC(),
+			UpdatedAt: time.Now().UTC(),
+			FeedID: nextFeed.ID,
+			Title: item.Title,
+			Description: item.Description,
+			PublishedAt: publish_date,
+			Url: item.Link,
+		})
+		
+		if err != nil {
+			return fmt.Errorf("error while creating post: %v\n", err)
+		}
+		
+		fmt.Printf("Post fetched: %v\n", post.Title)
 	}
 	return nil
 }
@@ -44,7 +65,7 @@ func scrapeFeeds(s* state.State) error {
 func Agg(s* state.State,cmd commands.Command) error {
 	
 	if len(cmd.Args) != 1 {
-		fmt.Printf("usage: agg <timeBetweenSeconds>\n")
+		return fmt.Errorf("usage: agg <timeBetweenSeconds>\n")
 	}
 	
 	timeString := cmd.Args[0];
